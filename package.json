@@ -1,0 +1,20 @@
+{
+  "name": "phishguard",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Browser extension that blocks look-alike login/payment pages and scans downloads.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "samples": "node scripts/make-samples.mjs",
+    "site": "node test-site/server.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "demo": "node scripts/demo.mjs",
+    "package": "node scripts/package.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

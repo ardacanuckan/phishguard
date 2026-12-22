@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body><p>Loading secure document...</p>
+<script>
+  var data = atob("SGVsbG8sIHRoaXMgaXMgYW4gaW5lcnQgdGVzdC4=");
+  var blob = new Blob([data], { type: "text/plain" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "notes.txt"; // never clicked: inert sample
+</script></body></html>

@@ -1,0 +1,86 @@
+// User-facing sentences for file-analyzer finding codes. {param} placeholders come from finding.params.
+export const FILE_MESSAGES = {
+  en: {
+    'name.rtlo': 'The file name uses hidden characters to disguise its real extension.',
+    'name.double_ext': 'The file pretends to be a .{fake} but is really a .{ext} file.',
+    'name.padded_ext': 'The file name hides its real extension (.{ext}) behind a row of spaces.',
+    'ext.script_danger': 'This .{ext} file can run commands on your computer as soon as you open it.',
+    'ext.script': 'This .{ext} file is a script or program that can run code on your computer.',
+    'ext.disk_image': 'This .{ext} disk image is a common way to sneak malware past email filters.',
+    'ext.executable': 'This .{ext} file is a program that will run on your computer.',
+    'ext.macro_enabled': 'This .{ext} document can contain macros that run code.',
+    'ext.html': 'This .{ext} file opens as a web page and can show fake login forms.',
+    'magic.mismatch_exec': 'This file claims to be a .{ext} but is actually a program.',
+    'magic.mismatch_html': 'This file claims to be a .{ext} but is actually a web page.',
+    'magic.mismatch_other': 'This file claims to be a .{ext} but its content is something else ({type}).',
+    'pdf.javascript': 'This PDF contains JavaScript code.',
+    'pdf.auto_action': 'This PDF runs an action automatically when opened.',
+    'pdf.js_suspicious': 'The JavaScript in this PDF uses techniques typical of malware.',
+    'pdf.launch': 'This PDF tries to start another program on your computer.',
+    'pdf.embedded_file': 'This PDF has a hidden file attached inside it.',
+    'pdf.embedded_exec': 'The file hidden inside this PDF is a program or script.',
+    'pdf.obfuscated_names': 'This PDF disguises its internal commands to avoid detection.',
+    'pdf.submit_form': 'This PDF can send what you type to an outside server.',
+    'pdf.remote_goto': 'This PDF can open other files or remote documents.',
+    'pdf.xfa': 'This PDF uses an XML form format that is often abused by attackers.',
+    'pdf.richmedia': 'This PDF contains embedded media such as Flash content.',
+    'pdf.encrypted': 'This PDF is encrypted, so it could not be fully checked.',
+    'pdf.link_phishing': 'This PDF links to a fake {brand} login page: {url}',
+    'pdf.link_suspicious': 'This PDF links to a suspicious website: {url}',
+    'office.macros': 'This Office document contains macros that can run code.',
+    'office.macros_hidden': 'Macros are hidden in a .{ext} file, which normally never has macros.',
+    'office.macro_autoexec': 'The macros start automatically and can launch other programs.',
+    'office.remote_template': 'This document downloads content from the internet when opened: {url}',
+    'office.link_phishing': 'This document links to a fake {brand} login page: {url}',
+    'office.link_suspicious': 'This document links to a suspicious website: {url}',
+    'office.dde': 'This document uses a DDE field that can run commands.',
+    'office.xlm_macros': 'This spreadsheet contains old-style Excel 4.0 macros, often used by malware.',
+    'office.embedded_ole': 'This document has embedded objects that may contain hidden content.',
+    'office.activex': 'This document contains ActiveX controls that can run code.',
+    'zip.encrypted': 'This archive is password-protected, which is a common trick to hide malware from scanners.',
+    'zip.contains_script': 'This archive contains script files: {names}',
+    'zip.contains_exec': 'This archive contains programs: {names}',
+    'zip.contains_disk_image': 'This archive contains disk images: {names}',
+    'zip.double_ext': 'A file in this archive disguises its real type: {names}',
+    'zip.nested': 'This archive contains other archives, which can be used to hide files: {names}',
+    'ole.macros': 'This Office document contains macros that can run code.',
+    'ole.macro_autoexec': 'The macros start automatically and can launch other programs.',
+    'ole.equation': 'This document contains an Equation Editor object, which is used in known attacks.',
+    'ole.encrypted': 'This document is password-protected, so it could not be fully checked.',
+    'ole.embedded_package': 'This document has a program or script packed inside it.',
+    'rtf.objdata': 'This RTF document contains embedded objects.',
+    'rtf.equation': 'This RTF document contains an Equation Editor object, which is used in known attacks.',
+    'rtf.objupdate': 'This RTF document loads its embedded objects automatically.',
+    'rtf.ole_link': 'This RTF document loads content from the internet when opened.',
+    'html.smuggling': 'This web page builds and downloads a hidden file by itself.',
+    'html.login_form': 'This file contains a password form, a common way to steal logins.',
+    'html.obfuscated_script': 'This file contains scrambled code that hides what it does.',
+    'html.redirect': 'This file sends you to another website as soon as it opens.',
+    'svg.script': 'This image file contains code that runs when it is opened.',
+    'html.link_phishing': 'This file links to a fake {brand} login page: {url}',
+    'html.link_suspicious': 'This file links to a suspicious website: {url}',
+    'lnk.shortcut': 'This is a Windows shortcut, which can start any program.',
+    'lnk.command': 'This shortcut runs a system command ({command}).',
+    'script.downloader': 'This script downloads or runs hidden code from the internet.',
+    'pe.unsigned': 'This program has no digital signature, so its publisher is unknown.',
+    'content.executable': 'This file is a program even though its name does not say so.',
+    'source.smuggled': 'This file was created by the web page itself instead of downloaded from a server.',
+    'source.phishing_host': 'This file comes from a website that looks like a phishing site.',
+    'source.suspicious_host': 'This file comes from a suspicious website.',
+    'archive.uninspected': 'This archive type cannot be looked inside, so check its contents carefully.',
+    'file.too_large': 'This file is too large to be fully checked.',
+    _inner: 'Found inside "{inner}".',
+  },
+};
+
+// Render one finding as text: fills {param} placeholders and appends where it was found.
+export function fileFindingText(finding) {
+  const m = FILE_MESSAGES.en;
+  const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => {
+    const v = finding.params?.[k];
+    return Array.isArray(v) ? v.join(', ') : v == null ? '' : String(v);
+  });
+  let text = fill(m[finding.code] || finding.code);
+  if (finding.params?.inner) text += ' ' + fill(m._inner);
+  return text.replace(/\s+/g, ' ').trim();
+}

@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --fg: #111827; --muted: #5b6472; --line: #e2e5ea; --card: #f6f7f9;
+  --red: #d92d20; --amber: #b86e00; --green: #17803d; --accent: #111318; --on-accent: #C6F432; --focus: #4d7a00;
+  --red-bg: #fdecea; --amber-bg: #fff4d6; --green-bg: #e6f6ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111318; --fg: #eef0f3; --muted: #a2abb8; --line: #2c323b; --card: #1d2128;
+    --red: #ff6b5e; --amber: #f5b041; --green: #4ccb7f; --accent: #C6F432; --on-accent: #111318; --focus: #C6F432;
+    --red-bg: #3a1714; --amber-bg: #3a2c0c; --green-bg: #12301f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+button, .btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { filter: brightness(0.96); }
+button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.danger { background: var(--red); border-color: var(--red); color: #fff; }
+button.link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 4px 0; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; word-break: break-all; }
+.muted { color: var(--muted); }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.danger { background: var(--red-bg); color: var(--red); }
+.pill.caution { background: var(--amber-bg); color: var(--amber); }
+.pill.clean, .pill.safe { background: var(--green-bg); color: var(--green); }
+ul.reasons { margin: 8px 0 0; padding-left: 18px; }
+ul.reasons li { margin: 3px 0; }
+input[type=text], input[type=url], input[type=password], textarea, select { width: 100%; font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+textarea { min-height: 90px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; }
+label.check { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+label.check input { margin-top: 3px; }

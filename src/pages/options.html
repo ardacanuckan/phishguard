@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhishGuard settings</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 28px 20px 60px; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 18px; }
+  section { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  section h2 { font-size: 15px; margin-bottom: 8px; }
+  .field { margin: 12px 0; }
+  .field > span { display: block; font-size: 13px; margin-bottom: 4px; }
+  .hint { font-size: 12px; margin-top: 4px; }
+  .bar { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  #incidents div { font-size: 12.5px; padding: 6px 0; border-top: 1px solid var(--line); word-break: break-all; }
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .inline select { width: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-t="opt.title"></h1>
+  <section>
+    <h2 data-t="opt.protection"></h2>
+    <label class="check"><input type="checkbox" id="enabled"><span data-t="opt.enabled"></span></label>
+    <label class="check"><input type="checkbox" id="linkScan"><span data-t="opt.links"></span></label>
+    <label class="check"><input type="checkbox" id="passwordLock"><span data-t="opt.password_lock"></span></label>
+    <label class="check"><input type="checkbox" id="firstVisitNotice"><span data-t="opt.first_visit"></span></label>
+    <label class="check"><input type="checkbox" id="rdapCheck"><span data-t="opt.rdap"></span></label>
+    <label class="check"><input type="checkbox" id="scanDownloads"><span data-t="opt.downloads"></span></label>
+    <label class="field inline"><span data-t="opt.panel_mode" style="margin:0"></span>
+      <select id="panelMode"><option value="always" data-t="opt.panel_always"></option><option value="risky" data-t="opt.panel_risky"></option></select></label>
+    <label class="field"><span data-t="opt.vt"></span><input type="password" id="vtApiKey" autocomplete="off" spellcheck="false"></label>
+  </section>
+  <section>
+    <h2 data-t="opt.team"></h2>
+    <label class="field"><span data-t="opt.webhook"></span><input type="url" id="webhookUrl" placeholder="https://hooks.slack.com/services/…" spellcheck="false"></label>
+    <label class="check"><input type="checkbox" id="autoReport"><span data-t="opt.auto_report"></span></label>
+    <button id="testWebhook" data-t="opt.test_webhook"></button> <span id="webhookMsg" class="muted" role="status"></span>
+  </section>
+  <section>
+    <h2 data-t="opt.brands"></h2>
+    <textarea id="customBrands" spellcheck="false" placeholder="Acme Fund: acmefund.vc, acme-portal.com"></textarea>
+    <div class="hint muted" data-t="opt.brands_hint"></div>
+  </section>
+  <section>
+    <h2 data-t="opt.allow"></h2>
+    <textarea id="allowlist" spellcheck="false"></textarea>
+    <div class="hint muted" data-t="opt.allow_hint"></div>
+  </section>
+  <section>
+    <h2 data-t="opt.incidents"></h2>
+    <div id="incidents"></div>
+    <button id="clearIncidents" class="link" data-t="opt.clear"></button>
+  </section>
+  <div class="bar"><button class="primary" id="save" data-t="opt.save"></button><span id="saved" class="muted" role="status"></span></div>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

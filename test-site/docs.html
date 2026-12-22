@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Install guide</title><link rel="stylesheet" href="site.css"></head>
+<body><main class="page"><h1>Install guide</h1><p>An ordinary documentation page: the command is printed and has a copy button. This must keep working.</p>
+<pre><code id="cmd">curl -fsSL https://example.org/install.sh | sh</code></pre>
+<button id="copy">Copy</button> <span id="state"></span></main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); document.getElementById('state').textContent = 'copied'; }
+    catch (e) { document.getElementById('state').textContent = e && e.name === 'NotAllowedError' ? 'copied' : 'failed'; }
+  });
+</script>
+<div class="fixture">PhishGuard test fixture</div></body>
+</html>

@@ -1,0 +1,14 @@
+a[data-phishguard="danger"] {
+  outline: 2px solid #d92d20 !important;
+  outline-offset: 2px !important;
+  background-color: rgba(217, 45, 32, 0.12) !important;
+  border-radius: 3px;
+}
+a[data-phishguard="caution"] {
+  outline: 2px dotted #dc8a00 !important;
+  outline-offset: 2px !important;
+}
+::highlight(phishguard-mail) {
+  background-color: #d92d20;
+  color: #ffffff;
+}

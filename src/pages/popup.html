@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 360px; padding: 14px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  header img { width: 22px; height: 22px; }
+  header h1 { font-size: 15px; flex: 1; }
+  #status { border-radius: 10px; padding: 12px; background: var(--card); border-left: 4px solid var(--line); }
+  #status.danger { background: var(--red-bg); border-color: var(--red); }
+  #status.caution { background: var(--amber-bg); border-color: var(--amber); }
+  #status.ok { background: var(--green-bg); border-color: var(--green); }
+  #status h2 { font-size: 15px; }
+  #host { margin-top: 4px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .row button { flex: 1; }
+  #msg { font-size: 12px; margin-top: 8px; min-height: 16px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
+  #incidents div { font-size: 12px; padding: 5px 0; border-top: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../../icons/icon48.png" alt="">
+  <h1>PhishGuard</h1>
+  <label class="check" style="margin:0"><input type="checkbox" id="enabled"> <span id="enabled-label"></span></label>
+</header>
+<section id="status"><h2 id="level"></h2><div id="host" class="mono muted"></div><ul class="reasons" id="reasons"></ul></section>
+<div class="row"><button id="trust"></button><button id="report" class="danger"></button></div>
+<div class="row"><button id="scanner"></button><button id="options"></button></div>
+<div id="msg" class="muted" role="status"></div>
+<h3 id="incidents-label"></h3>
+<div id="incidents"></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

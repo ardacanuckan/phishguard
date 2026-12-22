@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Inbox – Webmail</title><link rel="stylesheet" href="site.css"></head>
+<body>
+<main class="page">
+  <h1>Action required: card payment declined</h1>
+  <p><strong>From:</strong> Netflix Billing &lt;billing@nеtflіх.com&gt;<br><strong>To:</strong> you@example.com</p>
+  <p>Hello, your last card payment was declined. Please confirm your details within 24 hours:</p>
+  <ul>
+    <li id="l-homograph"><a href="https://nеtflіх.com/login">Open Netflix</a> (look-alike letters in the address)</li>
+    <li id="l-mismatch"><a href="https://billing-check.example.net/confirm">www.netflix.com/billing</a> (text shows one site, link opens another)</li>
+    <li id="l-embedded"><a href="https://login.microsoftonline.com.secure-auth.xyz/common">Sign in with Microsoft</a> (real domain pasted in front of a fake one)</li>
+    <li id="l-safelink"><a href="https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpaypa1.com%2Fverify&data=05">Review payment</a> (hidden behind a mail-security redirect)</li>
+    <li id="l-ok"><a href="https://www.netflix.com/">Real Netflix link</a> (should stay unmarked)</li>
+  </ul>
+  <p>Second message — <strong>From:</strong> Jane Doe &lt;jane@example.com&gt; (ordinary address, not marked)</p>
+</main>
+<div class="fixture">PhishGuard test fixture</div>
+</body>
+</html>

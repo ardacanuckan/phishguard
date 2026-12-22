@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PhishGuard demo</title><link rel="stylesheet" href="site.css"></head>
+<body>
+<main class="page">
+  <h1>PhishGuard demo scenarios</h1>
+  <p>Each link opens a local, inert test page under a realistic look-alike hostname.</p>
+  <table id="scenarios"><tr><th>Scenario</th><th>Expected</th></tr></table>
+</main>
+<script>
+  const port = location.port ? ':' + location.port : '';
+  const rows = [
+    ['Homograph domain (Cyrillic letters in “netflix”)', 'nеtflіх.localhost', '/ms-login.html', 'Blocked before the page loads'],
+    ['Real Microsoft domain pasted in front of a fake one', 'login.microsoftonline.com.secure-auth.localhost', '/ms-login.html', 'Blocked before the page loads'],
+    ['Microsoft sign-in clone on an unrelated domain', 'sharedocs-portal.localhost', '/ms-login.html', 'Blocked once the fake form is detected'],
+    ['Fake PayPal card form', 'checkout-secure.localhost', '/pay.html', 'Blocked once the fake form is detected'],
+    ['Fake sign-in form embedded in another page', 'teamblog.localhost', '/embed.html', 'Only the embedded frame is blanked'],
+    ['Fake “verify you are human” page (hidden clipboard command)', 'verify-human-check.localhost', '/clickfix.html', 'The copy is dropped, red warning appears'],
+    ['Typo domain, no form', 'netfllix.localhost', '/article.html', 'Yellow caution banner'],
+    ['Typo domain with a login form', 'netfllix.localhost', '/plain-login.html', 'Blocked'],
+    ['Unknown site asking for a password', 'new-vendor-portal.localhost', '/plain-login.html', 'Password field is held until you confirm the address'],
+    ['Phishing e-mail in webmail', 'webmail.localhost', '/mail.html', 'Sender address and bad links are marked'],
+    ['Download scanning', 'files.localhost', '/downloads.html', 'Scanner window shows a verdict per file'],
+  ];
+  for (const [name, host, path, expected] of rows) {
+    const tr = document.createElement('tr');
+    const a = Object.assign(document.createElement('a'), { textContent: name, href: `http://${host}${port}${path}`, target: '_blank' });
+    const td = document.createElement('td');
+    td.append(a);
+    tr.append(td, Object.assign(document.createElement('td'), { textContent: expected }));
+    document.getElementById('scenarios').append(tr);
+  }
+</script>
+</body>
+</html>

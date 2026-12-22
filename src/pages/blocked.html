@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phishing blocked – PhishGuard</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { background: #7a1a12; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  main { width: 640px; max-width: 100%; }
+  .shield { font-size: 44px; line-height: 1; }
+  h1 { font-size: 28px; margin: 12px 0 6px; }
+  .sub { opacity: .9; font-size: 15px; }
+  .card { background: rgba(0,0,0,.28); border-radius: 12px; padding: 16px 18px; margin-top: 16px; }
+  .card h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+  #host { font-family: ui-monospace, Menlo, monospace; font-size: 19px; word-break: break-all; }
+  #host mark { background: #ffd43b; color: #000; border-radius: 3px; padding: 0 1px; }
+  #url, #puny { font-family: ui-monospace, Menlo, monospace; font-size: 12px; opacity: .75; word-break: break-all; margin-top: 4px; }
+  #imitates { font-size: 15px; font-weight: 600; margin-top: 14px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .actions button, .actions .btn { font-size: 14px; padding: 10px 16px; border: 0; }
+  #back { background: #fff; color: #7a1a12; font-weight: 700; }
+  #real, #report { background: rgba(255,255,255,.16); color: #fff; }
+  details { margin-top: 22px; opacity: .85; }
+  details summary { cursor: pointer; font-size: 13px; }
+  details button { background: none; border: 1px solid rgba(255,255,255,.4); color: #fff; margin: 10px 8px 0 0; }
+  ul.reasons li { margin: 5px 0; }
+  .note { font-size: 12px; opacity: .75; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="shield" aria-hidden="true">⛔</div>
+  <h1 id="title"></h1>
+  <div class="sub" id="subtitle"></div>
+  <div id="imitates"></div>
+  <div class="card">
+    <h2 id="address-label"></h2>
+    <div id="host"></div>
+    <div id="puny"></div>
+    <div id="url"></div>
+    <div class="note" id="unicode-note" hidden></div>
+    <div class="note" id="frame-note" hidden></div>
+  </div>
+  <div class="card">
+    <h2 id="why-label"></h2>
+    <ul class="reasons" id="reasons"></ul>
+  </div>
+  <div class="actions">
+    <button id="back"></button>
+    <a class="btn" id="real" hidden rel="noopener"></a>
+    <button id="report"></button>
+  </div>
+  <details>
+    <summary>Advanced</summary>
+    <button id="proceed"></button>
+    <button id="trust"></button>
+  </details>
+</main>
+<script type="module" src="blocked.js"></script>
+</body>
+</html>

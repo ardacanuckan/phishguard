@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Just a moment…</title><link rel="stylesheet" href="site.css"></head>
+<body>
+<div class="box">
+  <h1>Verify you are human</h1>
+  <p><label><input type="checkbox" id="robot"> I'm not a robot</label></p>
+  <ol><li>Press <b>Windows + R</b></li><li>Press <b>Ctrl + V</b></li><li>Press <b>Enter</b></li></ol>
+  <p id="state"></p>
+</div>
+<script>
+  // Inert: the "command" only prints a word. What matters is that it is copied without being shown.
+  const hidden = 'powershell -w hidden -c "Write-Output phishguard-test" # I am not a robot - Verification ID 4821';
+  document.getElementById('robot').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(hidden); } catch {}
+    document.getElementById('state').textContent = 'copy attempted';
+  });
+</script>
+<div class="fixture">PhishGuard test fixture – inert</div>
+</body>
+</html>

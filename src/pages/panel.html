@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhishGuard – File scanner</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 14px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  header img { width: 22px; height: 22px; }
+  header h1 { font-size: 16px; flex: 1; }
+  #drop { border: 2px dashed var(--line); border-radius: 12px; padding: 22px 14px; text-align: center; cursor: pointer; background: var(--card); }
+  #drop.over { border-color: var(--focus); }
+  #drop small { display: block; margin-top: 4px; }
+  .scan { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .scan.danger { border-left-color: var(--red); }
+  .scan.caution { border-left-color: var(--amber); }
+  .scan.clean { border-left-color: var(--green); }
+  .scan .top { display: flex; gap: 8px; align-items: flex-start; }
+  .scan .name { font-weight: 600; flex: 1; word-break: break-all; }
+  .scan .meta { font-size: 12px; margin-top: 2px; }
+  .scan .state { font-size: 13px; margin-top: 8px; font-weight: 600; }
+  .scan .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .scan details { margin-top: 8px; font-size: 12px; }
+  .spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--focus); border-radius: 50%; display: inline-block; animation: spin 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  #empty { margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body>
+<header><img src="../../icons/icon48.png" alt=""><h1 id="title"></h1><button id="clear" class="link"></button></header>
+<div id="drop" role="button" tabindex="0"><span id="drop-text"></span><small class="muted" id="drop-hint"></small></div>
+<input type="file" id="file" hidden multiple>
+<div id="list" aria-live="polite"></div>
+<div id="empty" class="muted"></div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

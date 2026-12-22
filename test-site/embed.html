@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Team blog</title><link rel="stylesheet" href="site.css"></head>
+<body><main class="page"><h1 id="keep">Team blog</h1><p>An ordinary page that embeds a fake sign-in form from another site. Only the frame is blanked.</p>
+<iframe id="frame" width="460" height="330" style="border:1px solid #ccc"></iframe></main>
+<script>document.getElementById('frame').src = `http://sharedocs-portal.localhost${location.port ? ':' + location.port : ''}/ms-login.html`;</script>
+<div class="fixture">PhishGuard test fixture</div></body>
+</html>
